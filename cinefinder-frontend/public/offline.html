@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060711" />
+    <title>Offline — CineFinder</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background: radial-gradient(circle at top right, #1b1340 0%, #060711 58%);
+        color: #f5f3ff;
+        text-align: center;
+      }
+      main {
+        max-width: 440px;
+        background: #101326;
+        border: 1px solid rgba(167, 139, 250, 0.24);
+        border-radius: 22px;
+        padding: 36px 28px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 1.7rem;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #a9aec9;
+        line-height: 1.55;
+      }
+      button {
+        padding: 11px 20px;
+        border-radius: 10px;
+        border: 0;
+        background: linear-gradient(135deg, #7c3aed, #9333ea);
+        color: #fff;
+        font-size: 0.94rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>You are offline</h1>
+      <p>
+        CineFinder needs an internet connection to load live movie metadata and official
+        streaming availability. Check your connection and try again.
+      </p>
+      <button type="button" onclick="window.location.reload()">Try Again</button>
+    </main>
+  </body>
+</html>

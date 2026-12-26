@@ -1,0 +1,39 @@
+# Render Blueprint for CineFinder Backend (FastAPI + PostgreSQL)
+databases:
+  - name: cinefinder-db
+    plan: free
+    databaseName: cinefinder
+    user: cinefinder
+
+services:
+  - type: web
+    name: cinefinder-api
+    runtime: python
+    plan: free
+    rootDir: cinefinder-backend
+    buildCommand: pip install -r requirements.txt "psycopg[binary]"
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cinefinder-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: TMDB_BASE_URL
+        value: https://api.themoviedb.org/3
+      - key: DEFAULT_REGION
+        value: IN
+      - key: TMDB_ACCESS_TOKEN
+        sync: false
+      - key: OMDB_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

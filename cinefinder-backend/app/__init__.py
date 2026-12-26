@@ -1,0 +1,1 @@
+"""CineFinder FastAPI backend package."""
